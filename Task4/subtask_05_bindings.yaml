@@ -1,0 +1,27 @@
+# Возможность редактирования для разработчика
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: developer-editor
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-editor
+subjects:
+- kind: User
+  name: developer
+  apiGroup: rbac.authorization.k8s.io
+---
+# Только просмотр для аналитика
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: analyst-viewer
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-viewer
+subjects:
+- kind: User
+  name: analyst
+  apiGroup: rbac.authorization.k8s.io

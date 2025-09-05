@@ -1,0 +1,4 @@
+$ kubectl auth can-i create pods --as developer
+yes
+$ kubectl auth can-i create pods --as analyst
+no
