@@ -1,0 +1,24 @@
+@startuml
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+title PropDevelopment – Диаграмма контекста интеграции с системой умного дома
+
+Person(owner, "Собственник", "Пользуется мобильным приложением для управления жильём")
+Person(manager, "Менеджер УК", "Работает с жильцами через системы PropDevelopment")
+Person(security, "Служба безопасности", "Следит за контролем доступа и реагирует на инциденты")
+
+System(propDev, "PropDevelopment", "ИТ-системы компании для собственников")
+
+System_Ext(partnerSmart, "Платформа Умный дом", "Партнёрское решение для управления умными устройствами")
+System_Ext(doorphone, "Домофон", "Управляет доступом в подъезд")
+System_Ext(barrier, "Шлагбаум", "Физическое устройство шлагбаум")
+
+Rel(owner, propDev, "Управление списком лиц и номеров, доступ к открытию/закрытию замка и шлагбаума")
+Rel(manager, propDev, "Работает с данными жильцов")
+Rel(security, propDev, "Контролирует события и доступ")
+
+Rel(propDev, partnerSmart, "Интеграция: управление умными сервисами")
+Rel(partnerSmart, doorphone, "Управление и события")
+Rel(partnerSmart, barrier, "Управление и события")
+
+@enduml
